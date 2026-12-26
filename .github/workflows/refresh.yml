@@ -1,0 +1,25 @@
+name: refresh probe ics
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate rolling probe
+        run: python3 generate.py --mode rolling --span 120 --step 10 --out probe.ics
+      - name: Commit if changed
+        run: |
+          git config user.name "probe-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add probe.ics
+          git diff --cached --quiet || { git commit -m "chore: refresh probe.ics"; git push; }
