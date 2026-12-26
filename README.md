@@ -64,4 +64,6 @@
 - **Google 日历 App 不能加 URL 订阅**：「You can't subscribe to a calendar in the Google Calendar app for Android, iPhone, or iPad.」
   <https://support.google.com/calendar/answer/37100>
 - **请求头**：订阅端点要返回 `text/calendar; charset=utf-8`（jsDelivr 实测是 `text/calendar; charset=utf-8`；GitHub raw 是 `text/plain`，可能被拒）。
+- **国产 ROM 订阅入口不齐**：社区整理（tech-launch-calendar）说小米 / 华为 / 荣耀 / OPPO / vivo 自带日历「多数不支持 URL 订阅」，也有说小米在「日历 → 设置 → 日程导入 → URL 导入」。→ 真机第一步先确认有没有「订阅」入口，没有就记「该平台无此入口」。
+- **iOS 默认提醒时间**：社区（Ask Different 2020、Reddit r/ios 2023）都说 iOS 13+ 订阅日历用的是「设置 → 日历 → 默认提醒时间 → 日程」而不是 ICS 里的 VALARM；默认值若是「无」，订阅日历就不会弹。所以记表时一定把这一项抄下来。
 - 日期的「日历 App 刷新间隔」：iOS 订阅日历最快也要几分钟才拉到一次，`REFRESH-INTERVAL` / `X-PUBLISHED-TTL:PT5M` 已写进文件，但不保证被采纳。
